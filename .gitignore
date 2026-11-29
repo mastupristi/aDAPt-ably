@@ -1,0 +1,25 @@
+# KiCad
+*-backups/
+.history/
+fp-info-cache
+~*.lck
+*.kicad_prl
+_autosave-*
+\#auto_saved_files\#
+*.bak
+*-bak
+
+# Autorouter
+*.dsn
+*.ses
+
+# Firmware build
+build/
+
+# Python tools
+__pycache__/
+.pytest_cache/
+
+# Working notes of the author (status, decisions, findings, datasheets):
+# a separate private repository, not published
+/doc/dev/

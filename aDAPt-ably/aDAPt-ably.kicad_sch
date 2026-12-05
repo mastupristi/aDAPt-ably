@@ -6385,6 +6385,17 @@
 	)
 	(wire
 		(pts
+			(xy 55.88 180.34)
+			(xy 55.88 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19f61df0-4d07-4cd4-aa73-62c351d2b4e8")
+	)
+	(wire
+		(pts
 			(xy 76.2 180.34)
 			(xy 76.2 177.8)
 		)
@@ -6746,7 +6757,7 @@
 		)
 		(uuid "09e458d6-4ca6-460f-a5f0-62f6b5c67266")
 	)
-	(text "TGT_SENSE (GP26): low = target present, D5 lit.\nThreshold about 0.8-1.4 V, VTref load below 65 uA."
+	(text "TGT_SENSE (GP26): low = target present, D5 lit.\nThreshold about 0.8-1.4 V, VTref load below 65 uA.\nR43 10k: GP26 above 2.5 V without target, against its internal pull-down."
 		(exclude_from_sim yes)
 		(at 147.32 254 0)
 		(effects
@@ -7836,6 +7847,16 @@
 		)
 		(uuid "06bb2460-c9d5-4b16-b25d-441dfb980223")
 	)
+	(label "DBG_RX"
+		(at 55.88 182.88 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8cec13f9-ef19-4b6f-b6d5-601f7b30ecaf")
+	)
 	(label "NOE_GP7"
 		(at 76.2 177.8 90)
 		(effects
@@ -8100,7 +8121,7 @@
 				)
 			)
 		)
-		(property "Value" "NCD0805R1"
+		(property "Value" "KT-0603R"
 			(at 121.92 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8110,7 +8131,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
 			(at 121.92 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -8142,7 +8163,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C84256"
+		(property "LCSC" "C2286"
 			(at 121.92 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -8153,7 +8174,7 @@
 				)
 			)
 		)
-		(property "JLC" "0805"
+		(property "JLC" "0603"
 			(at 121.92 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -8164,7 +8185,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "NCD0805R1"
+		(property "MFR.Part #" "KT-0603R"
 			(at 121.92 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -8593,7 +8614,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 175.26 227.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8636,7 +8657,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C25744"
 			(at 172.72 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -8658,7 +8679,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF1003TCE"
+		(property "MFR.Part #" "0402WGF1002TCE"
 			(at 172.72 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -14462,7 +14483,7 @@
 				)
 			)
 		)
-		(property "Value" "NCD0805R1"
+		(property "Value" "KT-0603R"
 			(at 121.92 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14472,7 +14493,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
 			(at 121.92 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -14504,7 +14525,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C84256"
+		(property "LCSC" "C2286"
 			(at 121.92 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -14515,7 +14536,7 @@
 				)
 			)
 		)
-		(property "JLC" "0805"
+		(property "JLC" "0603"
 			(at 121.92 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -14526,7 +14547,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "NCD0805R1"
+		(property "MFR.Part #" "KT-0603R"
 			(at 121.92 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -14573,7 +14594,7 @@
 				)
 			)
 		)
-		(property "Value" "4k7"
+		(property "Value" "2k"
 			(at 142.24 118.11 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14615,7 +14636,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25900"
+		(property "LCSC" "C4109"
 			(at 142.24 115.57 90)
 			(hide yes)
 			(show_name no)
@@ -14637,7 +14658,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF4701TCE"
+		(property "MFR.Part #" "0402WGF2001TCE"
 			(at 142.24 115.57 90)
 			(hide yes)
 			(show_name no)
@@ -14760,7 +14781,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "3k3"
 			(at 142.24 143.51 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14802,7 +14823,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C11702"
+		(property "LCSC" "C25890"
 			(at 142.24 140.97 90)
 			(hide yes)
 			(show_name no)
@@ -14824,7 +14845,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF1001TCE"
+		(property "MFR.Part #" "0402WGF3301TCE"
 			(at 142.24 140.97 90)
 			(hide yes)
 			(show_name no)
@@ -17475,7 +17496,7 @@
 				)
 			)
 		)
-		(property "Value" "4k7"
+		(property "Value" "1k2"
 			(at 142.24 130.81 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17517,7 +17538,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25900"
+		(property "LCSC" "C25862"
 			(at 142.24 128.27 90)
 			(hide yes)
 			(show_name no)
@@ -17539,7 +17560,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF4701TCE"
+		(property "MFR.Part #" "0402WGF1201TCE"
 			(at 142.24 128.27 90)
 			(hide yes)
 			(show_name no)
@@ -17989,7 +18010,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -18645,6 +18666,81 @@
 			(project "aDAPt-ably"
 				(path "/01b31624-2536-4190-9a35-57c27dc3b3ec"
 					(reference "TP9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 55.88 180.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "49d0ecb4-3743-4b92-8fb1-50351f167358")
+		(property "Reference" "TP10"
+			(at 58.42 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DBG_RX"
+			(at 58.42 172.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 55.88 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 55.88 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 55.88 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c1f46ff1-d96a-49eb-89c2-01c03996542d")
+		)
+		(instances
+			(project "aDAPt-ably"
+				(path "/01b31624-2536-4190-9a35-57c27dc3b3ec"
+					(reference "TP10")
 					(unit 1)
 				)
 			)

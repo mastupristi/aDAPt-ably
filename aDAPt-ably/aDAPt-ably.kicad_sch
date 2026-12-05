@@ -1,0 +1,21 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "01b31624-2536-4190-9a35-57c27dc3b3ec")
+	(paper "A3")
+	(title_block
+		(title "aDAPt-ably: RP2040-Zero CMSIS-DAP probe carrier")
+		(date "2026-12-05")
+		(rev "A")
+		(company "Mastupristi Circuitry")
+		(comment 1 "VTref 1.65-3.6 V. Target is never powered by the probe.")
+	)
+	(lib_symbols)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

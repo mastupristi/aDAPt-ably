@@ -1087,7 +1087,7 @@
 		(on_board yes)
 		(in_pos_files no)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "U"
+		(property "Reference" "A"
 			(at 0 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)

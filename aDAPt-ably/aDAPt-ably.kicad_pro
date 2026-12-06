@@ -260,7 +260,20 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "pin_to_pin|2717800|1422400|de7df762-36a5-4b83-bf63-25685ab2203b|8e813e95-db00-45ad-8785-5e3ad2bdfa23|/01b31624-2536-4190-9a35-57c27dc3b3ec|/01b31624-2536-4190-9a35-57c27dc3b3ec|/01b31624-2536-4190-9a35-57c27dc3b3ec",
+        "U6 1A2: spare translator input tied to GND, as TI asks for unused data inputs. The GND PWR_FLAG is a power output pin, not a real driver."
+      ],
+      [
+        "pin_to_pin|2717800|1447800|b7c8cc00-353b-4eec-b88d-7a54ace5a792|8e813e95-db00-45ad-8785-5e3ad2bdfa23|/01b31624-2536-4190-9a35-57c27dc3b3ec|/01b31624-2536-4190-9a35-57c27dc3b3ec|/01b31624-2536-4190-9a35-57c27dc3b3ec",
+        "U6 2A1: spare translator input tied to GND, as TI asks for unused data inputs. The GND PWR_FLAG is a power output pin, not a real driver."
+      ],
+      [
+        "pin_to_pin|2717800|838200|5d67c53c-34b4-4825-a640-56dd81561580|8e813e95-db00-45ad-8785-5e3ad2bdfa23|/01b31624-2536-4190-9a35-57c27dc3b3ec|/01b31624-2536-4190-9a35-57c27dc3b3ec|/01b31624-2536-4190-9a35-57c27dc3b3ec",
+        "U5 1A2: spare translator input tied to GND, as TI asks for unused data inputs. The GND PWR_FLAG is a power output pin, not a real driver."
+      ]
+    ],
     "meta": {
       "version": 0
     },

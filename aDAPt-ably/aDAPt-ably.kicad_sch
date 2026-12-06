@@ -8101,7 +8101,7 @@
 		)
 	)
 	(symbol
-		(lib_id "aDAPt-ably:LED R")
+		(lib_id "aDAPt-ably:LED Y")
 		(at 121.92 115.57 0)
 		(unit 1)
 		(body_style 1)
@@ -8121,7 +8121,7 @@
 				)
 			)
 		)
-		(property "Value" "KT-0603R"
+		(property "Value" "NCD0603Y2"
 			(at 121.92 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8163,7 +8163,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2286"
+		(property "LCSC" "C89811"
 			(at 121.92 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -8185,7 +8185,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "KT-0603R"
+		(property "MFR.Part #" "NCD0603Y2"
 			(at 121.92 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -8320,7 +8320,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 160.02 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -8625,7 +8625,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 172.72 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -8812,7 +8812,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 322.58 86.36 90)
 			(hide yes)
 			(show_name no)
@@ -8925,7 +8925,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 276.86 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -9112,7 +9112,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 322.58 154.94 90)
 			(hide yes)
 			(show_name no)
@@ -9817,7 +9817,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 318.77 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -10459,7 +10459,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 160.02 241.3 0)
 			(hide yes)
 			(show_name no)
@@ -10540,7 +10540,7 @@
 		)
 	)
 	(symbol
-		(lib_id "aDAPt-ably:LED Y")
+		(lib_id "aDAPt-ably:LED R")
 		(at 121.92 128.27 0)
 		(unit 1)
 		(body_style 1)
@@ -10560,7 +10560,7 @@
 				)
 			)
 		)
-		(property "Value" "KT-0805Y"
+		(property "Value" "KT-0603R"
 			(at 121.92 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10570,7 +10570,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
 			(at 121.92 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -10602,7 +10602,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2296"
+		(property "LCSC" "C2286"
 			(at 121.92 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -10613,7 +10613,7 @@
 				)
 			)
 		)
-		(property "JLC" "0805"
+		(property "JLC" "0603"
 			(at 121.92 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -10624,7 +10624,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "KT-0805Y"
+		(property "MFR.Part #" "KT-0603R"
 			(at 121.92 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -10683,7 +10683,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 391.16 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -10947,7 +10947,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 292.1 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -11347,7 +11347,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 300.99 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -11458,7 +11458,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 322.58 96.52 90)
 			(hide yes)
 			(show_name no)
@@ -11571,7 +11571,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 246.38 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -11910,7 +11910,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 312.42 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -12325,7 +12325,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 377.19 45.72 90)
 			(hide yes)
 			(show_name no)
@@ -12438,7 +12438,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 274.32 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -12792,7 +12792,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 356.87 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -13056,7 +13056,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 267.97 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -13282,7 +13282,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 223.52 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -13471,7 +13471,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 309.88 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -13964,7 +13964,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 350.52 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -14230,7 +14230,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 213.36 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -14594,7 +14594,7 @@
 				)
 			)
 		)
-		(property "Value" "2k"
+		(property "Value" "1k2"
 			(at 142.24 118.11 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14604,7 +14604,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 142.24 115.57 90)
 			(hide yes)
 			(show_name no)
@@ -14636,7 +14636,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C4109"
+		(property "LCSC" "C25862"
 			(at 142.24 115.57 90)
 			(hide yes)
 			(show_name no)
@@ -14658,7 +14658,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF2001TCE"
+		(property "MFR.Part #" "0402WGF1201TCE"
 			(at 142.24 115.57 90)
 			(hide yes)
 			(show_name no)
@@ -14781,7 +14781,7 @@
 				)
 			)
 		)
-		(property "Value" "3k3"
+		(property "Value" "4k7"
 			(at 142.24 143.51 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14791,7 +14791,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 142.24 140.97 90)
 			(hide yes)
 			(show_name no)
@@ -14823,7 +14823,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25890"
+		(property "LCSC" "C25900"
 			(at 142.24 140.97 90)
 			(hide yes)
 			(show_name no)
@@ -14845,7 +14845,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF3301TCE"
+		(property "MFR.Part #" "0402WGF4701TCE"
 			(at 142.24 140.97 90)
 			(hide yes)
 			(show_name no)
@@ -14904,7 +14904,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 340.36 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -15169,7 +15169,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 336.55 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -15282,7 +15282,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 294.64 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -15623,7 +15623,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 285.75 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -15812,7 +15812,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 370.84 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -16416,7 +16416,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 345.44 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -16682,7 +16682,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 259.08 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -16871,7 +16871,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 236.22 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -16982,7 +16982,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 312.42 139.7 90)
 			(hide yes)
 			(show_name no)
@@ -17083,7 +17083,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "15k"
 			(at 142.24 156.21 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17093,7 +17093,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 142.24 153.67 90)
 			(hide yes)
 			(show_name no)
@@ -17125,7 +17125,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25744"
+		(property "LCSC" "C25756"
 			(at 142.24 153.67 90)
 			(hide yes)
 			(show_name no)
@@ -17147,7 +17147,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF1002TCE"
+		(property "MFR.Part #" "0402WGF1502TCE"
 			(at 142.24 153.67 90)
 			(hide yes)
 			(show_name no)
@@ -17195,7 +17195,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "15k"
 			(at 185.42 219.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17206,7 +17206,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 182.88 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -17238,7 +17238,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25744"
+		(property "LCSC" "C25756"
 			(at 182.88 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -17260,7 +17260,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF1002TCE"
+		(property "MFR.Part #" "0402WGF1502TCE"
 			(at 182.88 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -17319,7 +17319,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 203.2 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -17496,7 +17496,7 @@
 				)
 			)
 		)
-		(property "Value" "1k2"
+		(property "Value" "4k7"
 			(at 142.24 130.81 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17506,7 +17506,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 142.24 128.27 90)
 			(hide yes)
 			(show_name no)
@@ -17538,7 +17538,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25862"
+		(property "LCSC" "C25900"
 			(at 142.24 128.27 90)
 			(hide yes)
 			(show_name no)
@@ -17560,7 +17560,7 @@
 				)
 			)
 		)
-		(property "MFR.Part #" "0402WGF1201TCE"
+		(property "MFR.Part #" "0402WGF4701TCE"
 			(at 142.24 128.27 90)
 			(hide yes)
 			(show_name no)
@@ -17619,7 +17619,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 283.21 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -18440,7 +18440,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 30.48 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -18779,7 +18779,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 76.2 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -18892,7 +18892,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 91.44 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -19125,7 +19125,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 127 180.34 0)
 			(hide yes)
 			(show_name no)

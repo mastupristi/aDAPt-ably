@@ -8,10 +8,18 @@ _autosave-*
 \#auto_saved_files\#
 *.bak
 *-bak
+# DRC/ERC reports saved by the KiCad editor
+/aDAPt-ably/*.rpt
+
+# 3D model of the RP2040-Zero module: published by Waveshare without a license,
+# so it is not distributed here. Download it as told in aDAPt-ably/3dModels/README.md.
+/aDAPt-ably/3dModels/RP2040_Zero.stp
 
 # Autorouter
 *.dsn
 *.ses
+# Crash logs of the Java VM (Freerouting)
+hs_err_pid*.log
 
 # Firmware build
 build/

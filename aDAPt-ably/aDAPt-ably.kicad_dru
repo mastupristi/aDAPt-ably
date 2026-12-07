@@ -13,3 +13,10 @@
 (rule "module_slot_edge"
   (condition "A.memberOfFootprint('A1')")
   (constraint edge_clearance (min 0.2mm)))
+
+# The pads of the box headers J2 and J3 carry a local clearance of 0.17 mm.
+# KiCad does not write it to the Specctra DSN, so Freerouting would route
+# 0.2 mm tracks between them; this rule gives Freerouting the same clearance.
+(rule "box_header_pads"
+  (condition "A.Type == 'Pad' && (A.memberOfFootprint('J2') || A.memberOfFootprint('J3'))")
+  (constraint clearance (min 0.17mm)))

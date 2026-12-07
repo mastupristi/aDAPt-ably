@@ -4372,6 +4372,28 @@
 	)
 	(wire
 		(pts
+			(xy 297.18 86.36)
+			(xy 299.72 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cde18db5-65d8-4e52-8e78-7f8e49dd9bf7")
+	)
+	(wire
+		(pts
+			(xy 304.8 88.9)
+			(xy 304.8 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "806053c7-9a4e-4e35-9b9d-ed4400f2d1d6")
+	)
+	(wire
+		(pts
 			(xy 118.11 128.27)
 			(xy 116.84 128.27)
 		)
@@ -4581,8 +4603,8 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 88.9)
-			(xy 302.26 96.52)
+			(xy 299.72 86.36)
+			(xy 299.72 96.52)
 		)
 		(stroke
 			(width 0)
@@ -5022,7 +5044,7 @@
 	(wire
 		(pts
 			(xy 297.18 88.9)
-			(xy 302.26 88.9)
+			(xy 304.8 88.9)
 		)
 		(stroke
 			(width 0)
@@ -5208,7 +5230,7 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 96.52)
+			(xy 299.72 96.52)
 			(xy 320.04 96.52)
 		)
 		(stroke
@@ -5516,7 +5538,7 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 86.36)
+			(xy 304.8 86.36)
 			(xy 320.04 86.36)
 		)
 		(stroke
@@ -6045,7 +6067,7 @@
 	(wire
 		(pts
 			(xy 228.6 133.35)
-			(xy 228.6 88.9)
+			(xy 228.6 86.36)
 		)
 		(stroke
 			(width 0)
@@ -6055,8 +6077,8 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 88.9)
-			(xy 271.78 88.9)
+			(xy 228.6 86.36)
+			(xy 271.78 86.36)
 		)
 		(stroke
 			(width 0)
@@ -6078,7 +6100,7 @@
 	(wire
 		(pts
 			(xy 233.68 135.89)
-			(xy 233.68 86.36)
+			(xy 233.68 88.9)
 		)
 		(stroke
 			(width 0)
@@ -6088,8 +6110,8 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 86.36)
-			(xy 271.78 86.36)
+			(xy 233.68 88.9)
+			(xy 271.78 88.9)
 		)
 		(stroke
 			(width 0)
@@ -7717,7 +7739,7 @@
 		)
 		(uuid "541b6da4-bbb5-4730-a860-c8e15024c3ac")
 	)
-	(label "SWDIO_RD_A"
+	(label "TDO_A"
 		(at 254 88.9 0)
 		(effects
 			(font
@@ -7727,7 +7749,7 @@
 		)
 		(uuid "75fd08c2-b8b4-46a9-bd53-e8a4a218dab6")
 	)
-	(label "TDO_A"
+	(label "SWDIO_RD_A"
 		(at 254 86.36 0)
 		(effects
 			(font

@@ -9767,6 +9767,17 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 386.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6a2f9213-4691-4fb7-be0b-875bef2016e4")
 		)
@@ -12704,6 +12715,17 @@
 			)
 		)
 		(property "MFR.Part #" "HX JN1.27-2x10 TP H4.9"
+			(at 373.38 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "270"
 			(at 373.38 175.26 0)
 			(hide yes)
 			(show_name no)

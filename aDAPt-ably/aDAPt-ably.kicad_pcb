@@ -6426,6 +6426,19 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c2ef4ef-5906-4305-8a3a-b1d984aa47f9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "PinHeader?2x05?P1.27mm*")
 		(path "/29bbb58e-8ee5-43a1-9302-bc0cc9ee169a")
 		(sheetname "/")
@@ -14551,6 +14564,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "8af6a0ed-19ec-4201-ba9a-de272759c5ca")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "270"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0bf1fbb3-fe8a-47bd-b0ff-1b507d202da1")
 			(effects
 				(font
 					(size 1 1)

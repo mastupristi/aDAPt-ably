@@ -1,4 +1,4 @@
 [submodule "firmware/debugprobe"]
 	path = firmware/debugprobe
 	url = https://github.com/mastupristi/debugprobe.git
-	branch = master
+	branch = adapt-ably

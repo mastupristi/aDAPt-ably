@@ -6,7 +6,7 @@ aDAPt-ably è una sonda CMSIS-DAP: una scheda carrier per il modulo Waveshare **
 
 Schema: [`aDAPt-ably/aDAPt-ably.pdf`](../aDAPt-ably/aDAPt-ably.pdf). Diagramma a blocchi: [block-diagram.it.svg](block-diagram.it.svg), in inglese [block-diagram.en.svg](block-diagram.en.svg).
 
-**Stato:** progetto hardware completo, scheda non ancora costruita né provata. La configurazione del firmware per questa scheda non è ancora scritta (vedere "Firmware").
+**Stato:** progetto hardware completo. Il primo prototipo funziona in SWD con un target a 3,3 V. "Verifiche al banco" contiene i risultati e i punti ancora aperti.
 
 ## Campo d'uso
 
@@ -110,7 +110,7 @@ Gli ingressi del 74AVC4T245 sono sempre attivi, anche sul lato spento. Non vanno
 
 - **Valori per il RP2350 (errata E9):** sul RP2350 stepping A2 un ingresso con un pull-down debole può restare a circa 2,2 V. Un pull-down deve essere da 8,2 kΩ o meno, mentre un pull-up funziona normalmente. Per questo i pull-down sui GPIO sono da 4,7 kΩ e gli ingressi che possono restare flottanti hanno un pull-up.
 - **All'accensione** i GPIO hanno il pull-down interno attivo (RP2040: 50-80 kΩ; RP2350: 36-113 kΩ). Contro il minimo di 36 kΩ, un pull-up da 10 kΩ dà 2,58 V, sopra il livello alto di 2 V degli ingressi OE.
-- Il lato B non ha mai un pull-up verso +3V3. Senza target, un pull-up così alimenterebbe il target attraverso i suoi pin. Una resistenza da 100 kΩ è abbastanza debole da non disturbare il target. Da confermare al banco.
+- Il lato B non ha mai un pull-up verso +3V3. Senza target, un pull-up così alimenterebbe il target attraverso i suoi pin. Una resistenza da 100 kΩ è abbastanza debole da non disturbare il target. Le prove con un target a 3,3 V non hanno trovato problemi.
 
 ## Reset del target
 
@@ -126,7 +126,7 @@ nRESET (pin 10) è open-drain. GP8 comanda un **74LVC1G07** (U10), un buffer ope
 Un transistor NPN (Q2, MMBT3904) legge VTref. R41 (47 kΩ) collega VTREF alla base, R42 (100 kΩ) la base a massa, R43 (10 kΩ) il collettore a +3V3. Il collettore va a GP26 (`TGT_SENSE`): **basso = target presente**. Con R2 montata comanda anche nOE_MAIN.
 
 - **R43 è da 10 kΩ, non da 100 kΩ come in Probe-ably:** il pull-down interno di GP26 è attivo all'accensione (RP2350: fino a 36 kΩ). Con 100 kΩ, senza target, TGT_SENSE resterebbe a 0,9-1,75 V. Con 10 kΩ è ad almeno 2,58 V.
-- Con VTref a 1,65 V la corrente di base basta per la saturazione con un beta forzato di circa 28. Il livello basso va confermato al banco.
+- Con VTref a 1,65 V la corrente di base basta per la saturazione con un beta forzato di circa 28. Il livello basso è 0,09 V con VTref a 3,3 V. A 1,65 V non è ancora misurato.
 - Il LED verde D5 (con R44, 15 kΩ) va da +3V3 al collettore di Q2. Si accende quando c'è VTref.
 - GP26 è anche l'ingresso ADC0. Il firmware potrebbe leggerne il livello, ma non è una misura di VTref.
 
@@ -166,9 +166,10 @@ Un transistor NPN (Q2, MMBT3904) legge VTref. R41 (47 kΩ) collega VTREF alla ba
 
 Il firmware è `debugprobe` di Raspberry Pi (licenza MIT), in un fork: il submodule [`firmware/debugprobe`](https://github.com/mastupristi/debugprobe).
 
-- **SWD:** `debugprobe` ha già il modo `PROBE_IO_OEN`, fatto per i traslatori di livello: SWDIOEN, SWCLK, SWDIO e SWDI su quattro GPIO consecutivi. La carrier usa questo modo senza modifiche al codice.
-- **Da fare:** la configurazione della scheda (`include/board_*_config.h`) con i pin di questo documento, per RP2040 e RP2350. **Non è ancora scritta.** Fino ad allora i build di serie di `debugprobe` non corrispondono ai pin della carrier.
-- **JTAG:** non disponibile. `debugprobe` ha `DAP_JTAG 0`. L'hardware ha TDI (GP14) con il suo OE (GP15), TDO (GP13) e TMS sul canale di scrittura di SWDIO. Il piano è una modifica adatta al progetto upstream, dopo una discussione nella [issue #44](https://github.com/raspberrypi/debugprobe/issues/44).
+- **SWD:** `debugprobe` ha già il modo `PROBE_IO_OEN`, fatto per i traslatori di livello: SWDIOEN, SWCLK, SWDIO e SWDI su quattro GPIO consecutivi. La carrier usa questo modo senza modifiche al codice, e le prove lo confermano.
+- **Configurazione della scheda:** `include/board_adapt_ably_config.h`, nel branch `adapt-ably` del fork, con i pin di questo documento. La sceglie `PICO_BOARD=waveshare_rp2040_zero` (comandi nel [README](../README.it.md)). I build di serie di `debugprobe` non corrispondono ai pin della carrier. **Non caricare il build `debug_probe`:** pilota GP12, che con un target presente è pilotato anche da U5.
+- **RP2350:** la configurazione non c'è ancora. Dal codice sorgente, nel modo `PROBE_IO_OEN` `debugprobe` non accende l'ingresso del pin SWDI, e sul RP2350 dopo un reset questo ingresso è spento. Prima va corretto questo. Non è provato.
+- **JTAG:** non disponibile nel firmware: `debugprobe` ha `DAP_JTAG 0`. Un programma di prova a parte ha confermato i segnali della scheda (vedere "Verifiche al banco"). L'hardware ha TDI (GP14) con il suo OE (GP15), TDO (GP13) e TMS sul canale di scrittura di SWDIO. Il piano è una modifica adatta al progetto upstream, dopo una discussione nella [issue #44](https://github.com/raspberrypi/debugprobe/issues/44).
 - **SWO:** l'hardware è pronto (pin 6 verso GP13, un pin RX di `uart0`), ma il firmware non supporta lo SWO.
 - **Bridge UART verso il target:** `debugprobe` ne ha uno (CDC USB su GP4/GP5). Questa revisione non lo collega, perché il connettore a 10 poli non ha pin liberi.
 
@@ -190,13 +191,28 @@ Il firmware è `debugprobe` di Raspberry Pi (licenza MIT), in un fork: il submod
 
 ## Verifiche al banco
 
-Nessuno ha ancora costruito la scheda. Da controllare per primi:
+### Risultati
 
-1. Misure e pin reali del modulo (cloni compresi) e appoggio sopra lo scasso. La saldatura a mano dei pin castellati.
-2. Il connettore USB-C sul bordo della scheda e il suo foro nel contenitore.
-3. Il 74AVC4T245 con i DIR fissi nel modo `PROBE_IO_OEN` e la frequenza massima di SWCLK.
-4. Il rilevamento del target con VTref a 1,65 V e a 3,6 V: livello basso di TGT_SENSE e di nOE_MAIN.
-5. Il reset con il 74LVC1G07: rilasciato all'accensione e in BOOTSEL.
-6. I valori delle resistenze da 100 kΩ sui nodi verso il target.
-7. La corrente su +3V3 e la temperatura del regolatore del modulo.
-8. La luminosità dei LED.
+Primo prototipo, dicembre 2026: un clone del RP2040-Zero montato su strip, una scheda NUCLEO-F411RE (STM32F411) come target, VTref a 3,3 V. Il collegamento da J2 era un cavo piatto da 10 cm, una scheda adattatore e fili volanti da 20 cm.
+
+| Voce | Risultato |
+|---|---|
+| Saldature del modulo, resistenze sui GPIO | Giuste, nessun corto (programma di autotest) |
+| Rilevamento del target | TGT_SENSE a 2,7 V senza target, con il pull-down interno di GP26 attivo, e a 0,09 V con VTref a 3,3 V |
+| Traslatori con DIR fissi | Da scrittura a lettura di SWDIO: 0 errori su 20000 cambi. SWDIOEN e nOE_JTAG spengono i loro canali |
+| SWD, pyOCD 0.46.1 | Identificazione, halt, step, resume, RAM. I 512 KB di flash letti correttamente |
+| SWD, OpenOCD 0.12.0 | Identificazione, lettura, cancellazione e scrittura della flash: 128 KB di dati casuali riletti correttamente a 1 MHz e a 4 MHz |
+| Frequenza di SWCLK | RAM con dati casuali, nessun errore a tutte le frequenze richieste da 500 kHz a 24 MHz. Il massimo reale è 15,6 MHz (calcolato dal clock del programma PIO, non misurato) |
+| Reset | Il target ha visto 150 impulsi su 150 (da 20 ms e da 1 ms) e nessun altro reset. Prima, 6 impulsi non avevano avuto effetto finché la scheda NUCLEO non è stata scollegata e ricollegata. La causa non è nota: forse un filo volante, o l'ST-LINK della scheda NUCLEO |
+| Segnali JTAG | Provati con un programma a parte, non con `debugprobe`. IDCODE `0x4BA00477` e `0x06431041`. In BYPASS, 0 errori su 128000 bit casuali a ogni frequenza di TCK da 100 kHz a 5,3 MHz, il massimo del programma. TDO è valido sul RP2040 40-48 ns dopo il fronte di discesa di TCK, cavi e target compresi |
+
+### Punti aperti
+
+1. Il rilevamento del target e i traslatori con VTref a 1,65 V e a 3,6 V: livello basso di TGT_SENSE e di nOE_MAIN.
+2. I fronti e la frequenza reale di SWCLK e SWDIO, con un oscilloscopio.
+3. Il reset all'accensione e in BOOTSEL: deve restare rilasciato.
+4. La tensione e la corrente su +3V3 e la temperatura del regolatore del modulo.
+5. La luminosità dei LED.
+6. Il connettore USB-C sul bordo della scheda e il suo foro nel contenitore.
+7. Il montaggio castellato del modulo sopra lo scasso: l'appoggio e la saldatura a mano. Il modulo Waveshare originale.
+8. Il modulo RP2350-Zero.

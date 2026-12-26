@@ -8,7 +8,13 @@
 
 ## Stato
 
-Il progetto hardware è completo: schema, PCB e file di produzione per JLCPCB. **Nessuno ha ancora costruito né provato la scheda.** La configurazione del firmware per questa scheda non è ancora scritta: i build di serie di `debugprobe` non corrispondono ai suoi pin. [doc/design.it.md](doc/design.it.md) contiene il piano del firmware e l'elenco delle verifiche al banco.
+Il progetto hardware è completo e **il primo prototipo funziona**. Ha un clone del RP2040-Zero montato su strip e il target della prova era una scheda NUCLEO-F411RE (STM32F411) a 3,3 V.
+
+- **SWD:** provato con pyOCD e OpenOCD: debug, RAM, flash e reset del target.
+- **JTAG:** un programma di prova ha confermato i segnali della scheda. Il firmware `debugprobe` non supporta ancora il JTAG.
+- **Non ancora provati:** altre tensioni del target, il montaggio castellato, il RP2350-Zero, lo SWO e il contenitore.
+
+[doc/design.it.md](doc/design.it.md), "Verifiche al banco", contiene i risultati e i punti aperti.
 
 ## Motivazione
 
@@ -64,7 +70,17 @@ Il firmware è un fork di `debugprobe`, nel submodule [`firmware/debugprobe`](ht
 git submodule update --init --recursive
 ```
 
-- **Previsto:** una configurazione della scheda per aDAPt-ably, per RP2040 e RP2350, con lo SWD nel modo `PROBE_IO_OEN`. I pin sono in [doc/design.it.md](doc/design.it.md), "Assegnazione dei pin".
+Il branch `adapt-ably` del fork ha la configurazione della scheda per aDAPt-ably, con lo SWD nel modo `PROBE_IO_OEN`. Per compilarla servono pico-sdk 2.3 e la toolchain Arm GNU (`arm-none-eabi`):
+
+```
+cmake -S firmware/debugprobe -B firmware/build -DPICO_BOARD=waveshare_rp2040_zero -DPICO_SDK_PATH=/path/to/pico-sdk
+cmake --build firmware/build
+```
+
+Il risultato è `firmware/build/debugprobe_on_waveshare_rp2040_zero.uf2`.
+
+- **Non caricare i build di serie di `debugprobe`:** i loro pin non corrispondono alla carrier. Il build `debug_probe` pilota GP12, che qui è l'uscita di un traslatore.
+- **RP2350-Zero:** la configurazione non c'è ancora.
 - **Poi:** JTAG, come modifica adatta al progetto upstream (discussione nella [issue #44 di debugprobe](https://github.com/raspberrypi/debugprobe/issues/44)). Lo SWO più avanti.
 - Per caricare il firmware, tenere premuto il pulsante BOOT del modulo mentre si collega il cavo USB, poi copiare il file UF2 sul disco che compare. La porta SWD del modulo non è sulla carrier.
 
@@ -96,7 +112,7 @@ Waveshare pubblica il modello STEP del RP2040-Zero senza una licenza, quindi non
 
 | Documento | Contenuto |
 |---|---|
-| [doc/design.it.md](doc/design.it.md) | Il circuito, il motivo di ogni scelta, assegnazione dei pin, piano del firmware, verifiche al banco |
+| [doc/design.it.md](doc/design.it.md) | Il circuito, il motivo di ogni scelta, assegnazione dei pin, firmware, verifiche al banco |
 | [doc/component-selection.it.md](doc/component-selection.it.md) | Componenti, motivi e alternative con codici LCSC, contenitore |
 | [doc/provenance.it.md](doc/provenance.it.md) | Il progetto o il documento di riferimento di ogni blocco, e il livello di fiducia |
 | [doc/datasheets.it.md](doc/datasheets.it.md) | Datasheet usati, con i link alle fonti ufficiali |

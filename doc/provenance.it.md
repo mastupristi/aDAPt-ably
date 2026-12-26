@@ -2,7 +2,7 @@
 
 [English](provenance.en.md) | Italiano
 
-Per ogni blocco del circuito, questo documento indica la scheda o il documento da cui viene e quanta fiducia merita. **Nessuno ha ancora costruito la scheda.** Un blocco copiato da un altro progetto riduce il rischio, ma non prova l'insieme.
+Per ogni blocco del circuito, questo documento indica la scheda o il documento da cui viene e quanta fiducia merita. Un blocco copiato da un altro progetto riduce il rischio, ma non prova l'insieme. Il primo prototipo funziona con un target a 3,3 V: [design.it.md](design.it.md), "Verifiche al banco", contiene i risultati.
 
 [design.it.md](design.it.md) descrive il circuito. Diagramma a blocchi: [block-diagram.it.svg](block-diagram.it.svg), in inglese [block-diagram.en.svg](block-diagram.en.svg).
 
@@ -14,13 +14,13 @@ Per ogni blocco del circuito, questo documento indica la scheda o il documento d
 | **Stessa topologia** | Stessa idea in un altro progetto, con componenti o valori diversi |
 | **Dal firmware** | Segue il codice sorgente di `debugprobe` |
 | **Dal datasheet** | Segue il datasheet, ma nessuna scheda di riferimento lo fa |
-| **Originale** | Una scelta di questo progetto, da provare al banco |
+| **Originale** | Una scelta di questo progetto, senza un riferimento |
 
 ## Schede e documenti di riferimento
 
 | Riferimento | Cosa è stato letto | Note |
 |---|---|---|
-| [Probe-ably](https://github.com/mastupristi/Probe-ably) | Schema, PCB, documentazione | Sonda con FT2232H dello stesso autore. Il lato target di aDAPt-ably viene da qui. Anche Probe-ably non è ancora costruita: la sua [provenienza](https://github.com/mastupristi/Probe-ably/blob/master/doc/provenance.it.md) indica da dove vengono i suoi blocchi |
+| [Probe-ably](https://github.com/mastupristi/Probe-ably) | Schema, PCB, documentazione | Sonda con FT2232H dello stesso autore. Il lato target di aDAPt-ably viene da qui. Probe-ably stessa non è ancora costruita: la sua [provenienza](https://github.com/mastupristi/Probe-ably/blob/master/doc/provenance.it.md) indica da dove vengono i suoi blocchi |
 | [debugprobe](https://github.com/raspberrypi/debugprobe) | `include/board_*_config.h`, `src/probe.c`, `src/probe_oen.pio`, `include/DAP_config.h` | Firmware della Raspberry Pi Debug Probe. Definisce i modi dei pin, il reset e i LED |
 | [Waveshare RP2040-Zero](https://www.waveshare.com/wiki/RP2040-Zero) e [RP2350-Zero](https://www.waveshare.com/wiki/RP2350-Zero) | Pagine wiki, schemi, modello STEP del RP2040-Zero | Misure, pin, posizione dei fori, componenti sul lato sotto |
 | Datasheet di RP2040 e RP2350 | Funzioni dei GPIO, resistenze interne, errata RP2350-E9 | Fonte primaria per l'assegnazione dei pin e i valori delle resistenze |
@@ -47,10 +47,10 @@ Per ogni blocco del circuito, questo documento indica la scheda o il documento d
 
 ## Parti originali
 
-Da controllare per prime al banco:
+Nessuna scheda di riferimento prova questi punti. Questa è la loro situazione dopo le prove del primo prototipo, con un target a 3,3 V:
 
-1. Il modo `PROBE_IO_OEN` di `debugprobe` con i traslatori 74AVC4T245.
-2. TMS sul canale di scrittura di SWDIO, quando ci sarà il firmware JTAG.
-3. nOE_MAIN dal rilevamento del target: il livello basso con VTref a 1,65 V.
-4. Il reset con il 74LVC1G07.
-5. L'impronta del modulo: la saldatura dei castellati sopra lo scasso e le strip.
+1. Il modo `PROBE_IO_OEN` di `debugprobe` con i traslatori 74AVC4T245: **funziona.**
+2. TMS sul canale di scrittura di SWDIO: **funziona**, con un programma di prova JTAG a parte. Il firmware JTAG non esiste ancora.
+3. nOE_MAIN dal rilevamento del target: **funziona** con VTref a 3,3 V. Il livello basso con VTref a 1,65 V è ancora da misurare.
+4. Il reset con il 74LVC1G07: **funziona.** Il livello all'accensione e in BOOTSEL è ancora da controllare.
+5. L'impronta del modulo: il montaggio su strip **funziona.** Il montaggio castellato sopra lo scasso è ancora da provare.

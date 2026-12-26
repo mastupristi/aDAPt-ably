@@ -2,7 +2,7 @@
 
 English | [Italiano](provenance.it.md)
 
-For each block of the circuit, this document gives the board or the document that it comes from, and how much confidence it has. **Nobody has built the board yet.** A block copied from another design decreases the risk, but it does not prove the combination.
+For each block of the circuit, this document gives the board or the document that it comes from, and how much confidence it has. A block copied from another design decreases the risk, but it does not prove the combination. The first prototype operates with a target at 3.3 V: [design.en.md](design.en.md), "Bench checks", gives the results.
 
 [design.en.md](design.en.md) describes the circuit. Block diagram: [block-diagram.en.svg](block-diagram.en.svg), in Italian [block-diagram.it.svg](block-diagram.it.svg).
 
@@ -14,13 +14,13 @@ For each block of the circuit, this document gives the board or the document tha
 | **Same topology** | Same idea in a different design, with different components or values |
 | **From firmware** | It follows the source code of `debugprobe` |
 | **From datasheet** | It follows the datasheet, but no reference board does it |
-| **Original** | A decision of this design, to be tested on the bench |
+| **Original** | A decision of this design, without a reference |
 
 ## Reference boards and documents
 
 | Reference | What was read | Notes |
 |---|---|---|
-| [Probe-ably](https://github.com/mastupristi/Probe-ably) | Schematic, PCB, documentation | FT2232H probe of the same author. The target side of aDAPt-ably comes from it. Probe-ably is not built yet either: its own [provenance](https://github.com/mastupristi/Probe-ably/blob/master/doc/provenance.en.md) gives the origin of its blocks |
+| [Probe-ably](https://github.com/mastupristi/Probe-ably) | Schematic, PCB, documentation | FT2232H probe of the same author. The target side of aDAPt-ably comes from it. Probe-ably itself is not built yet: its own [provenance](https://github.com/mastupristi/Probe-ably/blob/master/doc/provenance.en.md) gives the origin of its blocks |
 | [debugprobe](https://github.com/raspberrypi/debugprobe) | `include/board_*_config.h`, `src/probe.c`, `src/probe_oen.pio`, `include/DAP_config.h` | Firmware of the Raspberry Pi Debug Probe. It defines the pin modes, the reset and the LEDs |
 | [Waveshare RP2040-Zero](https://www.waveshare.com/wiki/RP2040-Zero) and [RP2350-Zero](https://www.waveshare.com/wiki/RP2350-Zero) | Wiki pages, schematics, STEP model of the RP2040-Zero | Dimensions, pins, hole positions, parts on the bottom side |
 | RP2040 and RP2350 datasheets | GPIO functions, internal pull resistors, erratum RP2350-E9 | Primary source for the pin assignment and the resistor values |
@@ -47,10 +47,10 @@ For each block of the circuit, this document gives the board or the document tha
 
 ## Original items
 
-Examine these items first on the bench:
+No reference board proves these items. This is their condition after the tests of the first prototype, with a target at 3.3 V:
 
-1. The `PROBE_IO_OEN` mode of `debugprobe` with the 74AVC4T245 translators.
-2. TMS on the SWDIO write channel, when the JTAG firmware exists.
-3. nOE_MAIN from the target detection: the low level with VTref at 1.65 V.
-4. The reset with the 74LVC1G07.
-5. The module footprint: the castellated soldering over the slot, and the pin headers.
+1. The `PROBE_IO_OEN` mode of `debugprobe` with the 74AVC4T245 translators: **it operates.**
+2. TMS on the SWDIO write channel: **it operates**, with a separate JTAG test program. The JTAG firmware does not exist yet.
+3. nOE_MAIN from the target detection: **it operates** with VTref at 3.3 V. The low level with VTref at 1.65 V is still to be measured.
+4. The reset with the 74LVC1G07: **it operates.** The level at power-up and in BOOTSEL mode is still to be examined.
+5. The module footprint: the mounting on pin headers **operates.** The castellated mounting over the slot is still to be tested.

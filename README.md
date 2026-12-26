@@ -8,7 +8,13 @@ English | [Italiano](README.it.md)
 
 ## Status
 
-The hardware design is complete: schematic, PCB layout and JLCPCB production files. **Nobody has built or tested the board yet.** The firmware configuration for this board is not written yet: the standard builds of `debugprobe` do not match its pins. [doc/design.en.md](doc/design.en.md) gives the firmware plan and the list of bench checks.
+The hardware design is complete, and **the first prototype operates**. It has a clone of the RP2040-Zero on pin headers, and its target was a NUCLEO-F411RE board (STM32F411) at 3.3 V.
+
+- **SWD:** tested with pyOCD and OpenOCD: debug, RAM, flash and target reset.
+- **JTAG:** a test program confirmed the signals of the board. The `debugprobe` firmware does not support JTAG yet.
+- **Not tested yet:** other target voltages, the castellated mounting, the RP2350-Zero, SWO, and the enclosure.
+
+[doc/design.en.md](doc/design.en.md), "Bench checks", gives the results and the open items.
 
 ## Motivation
 
@@ -64,8 +70,18 @@ The firmware is a fork of `debugprobe`, in the submodule [`firmware/debugprobe`]
 git submodule update --init --recursive
 ```
 
-- **Planned:** a board configuration for aDAPt-ably, for the RP2040 and the RP2350, with SWD in the `PROBE_IO_OEN` mode. The pins are in [doc/design.en.md](doc/design.en.md), "Pin assignment".
-- **Then:** JTAG, as a change suitable for the upstream project (discussion in [debugprobe issue #44](https://github.com/raspberrypi/debugprobe/issues/44)). SWO later.
+The `adapt-ably` branch of the fork has the board configuration for aDAPt-ably, with SWD in the `PROBE_IO_OEN` mode. To compile it, use pico-sdk 2.3 and the Arm GNU toolchain (`arm-none-eabi`):
+
+```
+cmake -S firmware/debugprobe -B firmware/build -DPICO_BOARD=waveshare_rp2040_zero -DPICO_SDK_PATH=/path/to/pico-sdk
+cmake --build firmware/build
+```
+
+The result is `firmware/build/debugprobe_on_waveshare_rp2040_zero.uf2`.
+
+- **Do not load the standard builds of `debugprobe`:** their pins do not match the carrier. The `debug_probe` build drives GP12, which is an output of a translator here.
+- **RP2350-Zero:** there is no configuration yet.
+- **Next:** JTAG, as a change suitable for the upstream project (discussion in [debugprobe issue #44](https://github.com/raspberrypi/debugprobe/issues/44)). SWO later.
 - To load the firmware, keep the BOOT button of the module pushed while you connect the USB cable, then copy the UF2 file to the disk that appears. The SWD port of the module is not on the carrier.
 
 ## Mounting the module
@@ -96,7 +112,7 @@ Waveshare publishes the STEP model of the RP2040-Zero without a license, thus it
 
 | Document | Contents |
 |---|---|
-| [doc/design.en.md](doc/design.en.md) | The circuit, the reasons for each decision, pin assignment, firmware plan, bench checks |
+| [doc/design.en.md](doc/design.en.md) | The circuit, the reasons for each decision, pin assignment, firmware, bench checks |
 | [doc/component-selection.en.md](doc/component-selection.en.md) | Components, reasons and alternatives with LCSC codes, enclosure |
 | [doc/provenance.en.md](doc/provenance.en.md) | The reference design or document of each block, and the confidence level |
 | [doc/datasheets.en.md](doc/datasheets.en.md) | Datasheets used, with links to the official sources |

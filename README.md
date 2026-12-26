@@ -70,6 +70,8 @@ The firmware is a fork of `debugprobe`, in the submodule [`firmware/debugprobe`]
 git submodule update --init --recursive
 ```
 
+**Ready to load:** the UF2 file for the RP2040-Zero is in the [releases](https://github.com/mastupristi/aDAPt-ably/releases).
+
 The `adapt-ably` branch of the fork has the board configuration for aDAPt-ably, with SWD in the `PROBE_IO_OEN` mode. To compile it, use pico-sdk 2.3 and the Arm GNU toolchain (`arm-none-eabi`):
 
 ```
@@ -83,6 +85,8 @@ The result is `firmware/build/debugprobe_on_waveshare_rp2040_zero.uf2`.
 - **RP2350-Zero:** there is no configuration yet.
 - **Next:** JTAG, as a change suitable for the upstream project (discussion in [debugprobe issue #44](https://github.com/raspberrypi/debugprobe/issues/44)). SWO later.
 - To load the firmware, keep the BOOT button of the module pushed while you connect the USB cable, then copy the UF2 file to the disk that appears. The SWD port of the module is not on the carrier.
+
+**To use the probe** with pyOCD or OpenOCD, read [doc/usage.en.md](doc/usage.en.md).
 
 ## Mounting the module
 
@@ -112,6 +116,7 @@ Waveshare publishes the STEP model of the RP2040-Zero without a license, thus it
 
 | Document | Contents |
 |---|---|
+| [doc/usage.en.md](doc/usage.en.md) | How to debug a Cortex-M through SWD with pyOCD and OpenOCD: connections, commands, problems |
 | [doc/design.en.md](doc/design.en.md) | The circuit, the reasons for each decision, pin assignment, firmware, bench checks |
 | [doc/component-selection.en.md](doc/component-selection.en.md) | Components, reasons and alternatives with LCSC codes, enclosure |
 | [doc/provenance.en.md](doc/provenance.en.md) | The reference design or document of each block, and the confidence level |
